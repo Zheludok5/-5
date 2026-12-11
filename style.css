@@ -1,0 +1,329 @@
+/* Базовые настройки */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f1ea; /* Светло-бежевый фон */
+  color: #4a3b32; /* Тёмно-коричневый текст */
+  line-height: 1.6;
+  padding: 20px;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+/* Главный контейнер (тоже Grid) */
+.wrapper {
+  max-width: 1000px;
+  margin: 0 auto;
+  background: #fff;
+  box-shadow: 0 0 20px rgba(0,0,0,0.05);
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+/* --- Сетки (Grid) --- */
+
+/* Шапка */
+.header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: 20px 30px;
+  border-bottom: 1px solid #e0dcd3;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: #4a3b32;
+  display: grid;
+  grid-auto-flow: column;
+  justify-content: start;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-icon {
+  color: #c08d5b; /* Карамельный цвет */
+  font-size: 20px;
+}
+
+.search-bar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  border: 1px solid #e0dcd3;
+}
+
+.search-bar input {
+  border: none;
+  padding: 8px 12px;
+  outline: none;
+  background: #faf9f7;
+  width: 200px;
+  color: #4a3b32;
+}
+
+.search-bar button {
+  border: none;
+  background: #c08d5b;
+  color: white;
+  padding: 0 15px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* Навигация */
+.nav {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr); /* 8 равных колонок */
+  background: #faf9f7;
+  border-bottom: 1px solid #e0dcd3;
+}
+
+.nav a {
+  padding: 15px 5px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: #8a7a6e;
+  transition: all 0.2s;
+}
+
+.nav a:hover,
+.nav a.active {
+  background: #c08d5b;
+  color: #fff;
+}
+
+/* Баннер */
+.hero {
+  background: linear-gradient(rgba(74, 59, 50, 0.7), rgba(74, 59, 50, 0.7)), 
+              url('https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=1000&q=80') center/cover;
+  padding: 80px 30px;
+  color: white;
+}
+
+.hero h1 {
+  font-size: 36px;
+  font-weight: 300;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  font-size: 16px;
+  color: #e0dcd3;
+}
+
+/* 4 колонки преимуществ */
+.features {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: #faf9f7;
+  border-bottom: 4px solid #4a3b32;
+}
+
+.feature {
+  padding: 15px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  align-items: center;
+  border-right: 1px solid #e0dcd3;
+}
+
+.feature:last-child {
+  border-right: none;
+}
+
+.feature-num {
+  background: #c08d5b;
+  color: white;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  border-radius: 2px;
+}
+
+.feature h3 {
+  font-size: 11px;
+  color: #4a3b32;
+  letter-spacing: 1px;
+}
+
+/* Блок About и CEO */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* 2 колонки */
+  gap: 40px;
+  padding: 40px 30px;
+}
+
+.about-item h2,
+.service-item h2,
+.clients h2 {
+  font-size: 13px;
+  color: #4a3b32;
+  margin-bottom: 15px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid #e0dcd3;
+  padding-bottom: 8px;
+}
+
+.icon {
+  color: #c08d5b;
+  font-size: 10px;
+}
+
+.content-row {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.img-placeholder {
+  background: #e0dcd3;
+  height: 100px;
+  border-radius: 4px;
+  background-image: linear-gradient(45deg, #e0dcd3 25%, #f4f1ea 25%, #f4f1ea 50%, #e0dcd3 50%, #e0dcd3 75%, #f4f1ea 75%, #f4f1ea 100%);
+  background-size: 20px 20px;
+}
+
+.about-item p,
+.service-item p {
+  font-size: 12px;
+  color: #7a6a5e;
+}
+
+.read-more {
+  font-size: 12px;
+  font-weight: bold;
+  color: #c08d5b;
+  display: inline-block;
+  margin-top: 10px;
+}
+
+/* Услуги, Команда, Поддержка */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 колонки */
+  gap: 40px;
+  padding: 0 30px 40px 30px;
+}
+
+/* Список команды */
+.team-list {
+  display: grid;
+  gap: 10px;
+}
+
+.team-list li {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 10px;
+  align-items: center;
+  font-size: 11px;
+  font-weight: bold;
+  color: #4a3b32;
+  padding: 8px;
+  background: #faf9f7;
+  border: 1px solid #e0dcd3;
+}
+
+.team-img {
+  width: 40px;
+  height: 40px;
+  background: #c08d5b;
+  border-radius: 50%;
+}
+
+/* Клиенты */
+.clients {
+  padding: 0 30px 40px 30px;
+}
+
+.clients-logos {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr); /* 6 логотипов */
+  gap: 20px;
+  padding-top: 10px;
+}
+
+.client-logo {
+  height: 60px;
+  background: #f4f1ea;
+  display: grid;
+  place-items: center;
+  color: #8a7a6e;
+  font-size: 12px;
+  font-weight: bold;
+  border-radius: 4px;
+}
+
+/* Подвал */
+.footer {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 колонки */
+  gap: 20px;
+  background: #4a3b32;
+  color: #e0dcd3;
+  padding: 30px;
+}
+
+.footer-col h3 {
+  font-size: 12px;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.footer-col p,
+.footer-col a {
+  font-size: 11px;
+  color: #b0a59d;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.footer-col ul {
+  display: grid;
+  gap: 5px;
+}
+
+.social-icons {
+  display: grid;
+  grid-template-columns: repeat(4, 30px);
+  gap: 8px;
+}
+
+.social-icons span {
+  width: 30px;
+  height: 30px;
+  background: #6a5b52;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  color: white;
+  border-radius: 2px;
+}
+
+.brand-col .logo {
+  color: white;
+  margin-bottom: 10px;
+}
